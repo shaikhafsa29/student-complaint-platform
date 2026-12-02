@@ -35,6 +35,9 @@ RAILWAY_VOLUME = os.environ.get("RAILWAY_VOLUME_MOUNT_PATH")
 
 if RAILWAY_VOLUME:
     DATABASE = os.path.join(RAILWAY_VOLUME, "complaints.db")
+elif os.environ.get("VERCEL"):
+    # Vercel's filesystem is read-only except /tmp (temporary storage)
+    DATABASE = "/tmp/complaints.db"
 else:
     DATABASE = os.path.join(PROJECT_DIR, "complaints.db")
 
